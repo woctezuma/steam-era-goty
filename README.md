@@ -9,6 +9,54 @@ To rank the best games of the year, a Bayesian Rating is computed [on RPGCodex](
 * a Bayesian Rating,
 * [Schulze method](https://github.com/woctezuma/schulze-method)
 
+## Usage
+
+### Prerequisites
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Bayesian Rating
+
+Compute the Bayesian ranking from the aggregated scores:
+
+```bash
+python bayesian_goty.py
+```
+
+### Schulze Method
+
+Compute the Schulze ranking from individual ballots (requires SteamSpy data):
+
+```bash
+python schulze_goty.py
+```
+
+### Utility scripts
+
+Compute an example of Bayesian rating as a function of the number of reviews:
+
+```bash
+python compute_bayesian_rating.py
+```
+
+Anonymize voter names in the raw ballot file:
+
+```bash
+python anonymize_data.py
+```
+
+### Tests
+
+Run the test suite with pytest:
+
+```bash
+pytest
+```
+
 ## Bayesian Rating
 
 ### Prior for Bayesian Rating
