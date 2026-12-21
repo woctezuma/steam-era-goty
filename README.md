@@ -62,8 +62,8 @@ pytest
 ### Prior for Bayesian Rating
 
 Our prior is computed as follows:
-* regarding the average score, the prior is the median of average scores,
-* regarding the number of votes, the prior is the average of numbers of votes.
+* regarding the average score, the prior is the average of average scores,
+* regarding the number of votes, the prior is the median of numbers of votes.
 
 ### Caveat
 

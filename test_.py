@@ -39,18 +39,18 @@ class TestComputeBayesianRatingMethods(unittest.TestCase):
         assert compute_bayesian_rating.main()
 
     @staticmethod
-    def test_choose_prior() -> None:
+    def test_choose_prior_uses_mean_score_and_median_votes() -> None:
         observations = {
-            "Game A": {"score": 4.0, "num_votes": 10},
-            "Game B": {"score": 2.0, "num_votes": 20},
-            "Game C": {"score": 3.0, "num_votes": 30},
+            "Game A": {"score": 1.0, "num_votes": 1},
+            "Game B": {"score": 2.0, "num_votes": 2},
+            "Game C": {"score": 10.0, "num_votes": 100},
         }
 
         prior = compute_bayesian_rating.choose_prior(observations)
 
-        expected_score = (4.0 + 2.0 + 3.0) / 3
-        expected_votes = 20
-        assert prior["score"] == expected_score
+        expected_score = (1.0 + 2.0 + 10.0) / 3
+        expected_votes = 2
+        assert math.isclose(prior["score"], expected_score)
         assert prior["num_votes"] == expected_votes
 
     @staticmethod
